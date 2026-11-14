@@ -307,31 +307,6 @@ html.is-intro-active, html.is-intro-active body { overflow: hidden; }
 @media (max-aspect-ratio: 4/3) {
   .intro-splash__video { object-fit: contain; }
 }
-.intro-splash__bar {
-  position: absolute;
-  right: max(var(--gutter), 24px);
-  bottom: max(var(--space-lg), 24px);
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-}
-.intro-splash__progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: oklch(90% 0.009 252);
-  overflow: hidden;
-}
-.intro-splash__fill {
-  height: 100%;
-  width: 100%;
-  background: oklch(52% 0.19 258);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
 
 /* ---------- Narrow screens: every split stacks to one column ---------- */
 @media (max-width: 60rem) {

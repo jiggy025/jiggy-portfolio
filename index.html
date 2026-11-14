@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="hallmark.css?v=20261114a">
+  <link rel="stylesheet" href="hallmark.css?v=20261114b">
 
   <!-- Motion: GSAP ScrollTrigger drives the scroll-linked moments in js/motion.js; js/field.js draws the hero field. Deferred, so both run after the page and its inline script. -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -39,14 +39,7 @@
 
   <!-- JP Motion Introduction Splash -->
   <div id="introSplash" class="intro-splash" role="dialog" aria-modal="true" aria-label="JP motion introduction" hidden>
-    <video id="introVideo" class="intro-splash__video" src="assets/videos/jp-intro.mp4" poster="assets/images/jp-intro-poster.png" muted playsinline preload="auto"></video>
-    <div class="intro-splash__bar">
-      <button type="button" class="chip-tab" id="introSoundBtn" aria-pressed="false" aria-label="Unmute intro audio">Unmute</button>
-      <button type="button" class="chip-tab" id="introSkipBtn" aria-label="Skip introduction">Skip (Esc)</button>
-    </div>
-    <div class="intro-splash__progress" aria-hidden="true">
-      <div id="introProgressFill" class="intro-splash__fill"></div>
-    </div>
+    <video id="introVideo" class="intro-splash__video" src="assets/videos/jp-intro.mp4" poster="assets/images/jp-intro-poster.png" autoplay playsinline preload="auto"></video>
   </div>
   <script>
     try {
@@ -454,9 +447,6 @@
       // 0. JP Motion Introduction Splash Controller
       const introSplash = document.getElementById('introSplash');
       const introVideo = document.getElementById('introVideo');
-      const introSkipBtn = document.getElementById('introSkipBtn');
-      const introSoundBtn = document.getElementById('introSoundBtn');
-      const introProgressFill = document.getElementById('introProgressFill');
 
       if (introSplash && introVideo && !introSplash.hidden) {
         let introClosed = false;
@@ -475,42 +465,31 @@
           }, 440);
         };
 
-        introVideo.addEventListener('timeupdate', () => {
-          if (introProgressFill && introVideo.duration) {
-            const r = Math.min(1, Math.max(0, introVideo.currentTime / introVideo.duration));
-            introProgressFill.style.transform = `scaleX(${r.toFixed(4)})`;
-          }
-        });
-
-        introVideo.addEventListener('ended', () => {
-          if (introProgressFill) introProgressFill.style.transform = 'scaleX(1)';
-          closeIntro();
-        });
-
+        introVideo.addEventListener('ended', closeIntro);
         introVideo.addEventListener('error', closeIntro);
-        introSkipBtn?.addEventListener('click', closeIntro);
 
-        introSoundBtn?.addEventListener('click', () => {
-          introVideo.muted = !introVideo.muted;
-          const unmuted = !introVideo.muted;
-          introSoundBtn.setAttribute('aria-pressed', String(unmuted));
-          introSoundBtn.textContent = unmuted ? 'Mute' : 'Unmute';
-        });
-
-        window.addEventListener('keydown', (e) => {
-          if (!introClosed && e.key === 'Escape') {
-            e.preventDefault();
-            closeIntro();
-          }
-        });
-
-        // Fallback safety timeout so the visitor is never blocked if autoplay fails
+        // Fallback safety timeout so the visitor is never blocked if playback stalls
         safetyTimer = setTimeout(closeIntro, 8200);
+
+        introVideo.muted = false;
+        introVideo.volume = 1;
         const playPromise = introVideo.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(() => {
-            // If autoplay is blocked entirely, dismiss after brief poster hold
-            setTimeout(closeIntro, 1800);
+            // Browser blocked unmuted autoplay: play immediately and unmute on first interaction
+            introVideo.muted = true;
+            const unlockAudio = () => {
+              if (!introClosed) introVideo.muted = false;
+              window.removeEventListener('pointerdown', unlockAudio, true);
+              window.removeEventListener('keydown', unlockAudio, true);
+              window.removeEventListener('touchstart', unlockAudio, true);
+            };
+            window.addEventListener('pointerdown', unlockAudio, { once: true, capture: true });
+            window.addEventListener('keydown', unlockAudio, { once: true, capture: true });
+            window.addEventListener('touchstart', unlockAudio, { once: true, capture: true });
+            introVideo.play().catch(() => {
+              setTimeout(closeIntro, 1800);
+            });
           });
         }
       }
