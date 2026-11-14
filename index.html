@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="hallmark.css?v=20261114b">
+  <link rel="stylesheet" href="hallmark.css?v=20261114c">
 
   <!-- Motion: GSAP ScrollTrigger drives the scroll-linked moments in js/motion.js; js/field.js draws the hero field. Deferred, so both run after the page and its inline script. -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -45,10 +45,7 @@
     try {
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         var sp = document.getElementById('introSplash');
-        if (sp) {
-          sp.hidden = false;
-          document.documentElement.classList.add('is-intro-active');
-        }
+        if (sp) sp.hidden = false;
       }
     } catch (e) {}
   </script>
@@ -452,19 +449,38 @@
         let introClosed = false;
         let safetyTimer = null;
 
+        const blockScroll = (e) => {
+          if (!introClosed) e.preventDefault();
+        };
+        window.addEventListener('wheel', blockScroll, { passive: false });
+        window.addEventListener('touchmove', blockScroll, { passive: false });
+
         const closeIntro = () => {
           if (introClosed) return;
           introClosed = true;
           if (safetyTimer) clearTimeout(safetyTimer);
+          window.removeEventListener('wheel', blockScroll);
+          window.removeEventListener('touchmove', blockScroll);
           introSplash.classList.add('is-leaving');
-          document.documentElement.classList.remove('is-intro-active');
-          try { introVideo.pause(); } catch {}
+          if (window.gsap) {
+            window.gsap.fromTo(
+              '[data-hero-copy]',
+              { y: 12, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.65, stagger: 0.07, ease: 'expo.out', overwrite: true }
+            );
+          }
           setTimeout(() => {
             introSplash.hidden = true;
             introSplash.classList.remove('is-leaving');
-          }, 440);
+            try { introVideo.pause(); } catch {}
+          }, 720);
         };
 
+        introVideo.addEventListener('timeupdate', () => {
+          if (introVideo.duration && introVideo.currentTime >= introVideo.duration - 0.65) {
+            closeIntro();
+          }
+        });
         introVideo.addEventListener('ended', closeIntro);
         introVideo.addEventListener('error', closeIntro);
 
