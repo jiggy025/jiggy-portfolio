@@ -4,9 +4,9 @@ A portfolio that shows each system as it really runs: real screenshots and films
 
 ## Featured Systems & Projects
 
-1. **JRF Pitch Film & Enterprise Workflow**
-   - Motion video engineered with Claude & Remotion
-   - Complex enterprise repair, security, and asset-tracking flow visualization
+1. **JRF System & Story Film**
+   - 72-second film that follows one hardware request from the form to a confirmed fix
+   - Made with Claude, Remotion and the [Cinetic](https://github.com/Leonxlnx/cinetic) skill, using JRF's own styles and wording
 2. **Race Clock (Multi-Category LED Wall PWA)**
    - Deployed at: [race-clock-ten.vercel.app](https://race-clock-ten.vercel.app/)
    - Dual-screen real-time synchronization via `localStorage`, WakeLock API, TypeScript, Vite, offline PWA
