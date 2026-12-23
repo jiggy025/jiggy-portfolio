@@ -2,26 +2,30 @@
 
 A portfolio that shows each system as it really runs: real screenshots and films, an X-ray that sweeps from a shipped screen to its source as you scroll, and Remotion-engineered films.
 
-## Featured Systems & Projects
+## Projects
 
-1. **JRF System & Story Film**
-   - 72-second film that follows one hardware request from the form to a confirmed fix
-   - Made with Claude, Remotion and the [Cinetic](https://github.com/Leonxlnx/cinetic) skill, using JRF's own styles and wording
-2. **Race Clock (Multi-Category LED Wall PWA)**
-   - Deployed at: [race-clock-ten.vercel.app](https://race-clock-ten.vercel.app/)
-   - Dual-screen real-time synchronization via `localStorage`, WakeLock API, TypeScript, Vite, offline PWA
-3. **Langga Loan Tracker (Mobile App & Motion Reel)**
-   - Motion reel engineered with Claude & Remotion
-   - React Native & Expo mobile app with 60 FPS Reanimated spring physics and 3D companion mascot
-4. **Rent-a-Box System (Flutter Local-First Ledger App)**
-   - GitHub: [jiggy025/rent-a-box-sys](https://github.com/jiggy025/rent-a-box-sys)
-   - Cross-platform Flutter mobile APK with SQLite local-first persistence for retail box rental hubs
-5. **MIS Calendar & Viber Alerts System**
-   - Enterprise coordination calendar powered by Supabase PostgreSQL, Edge Functions, and automated Viber notification webhooks
+**Software for real businesses**
+
+1. **JRF System & Story Film:** the company's IT request system, in Spring Boot (Java 17), with a 72-second film.
+2. **KenUrban.PH pre-orders:** [fiesta shirt pre-orders](https://kenurban-fiesta-preorder.vercel.app) for a printing shop, in Next.js and Supabase, plus a [point of sale demo](https://kenurban-pos-demo.vercel.app).
+3. **Tether:** billing, collections and receipts for a neighborhood internet provider, in Next.js and Supabase.
+4. **Race Clock:** [a multi-category race timer](https://race-clock-ten.vercel.app/) that keeps an operator screen and a stage LED wall in step.
+5. **MIS Calendar & Viber Alerts:** [a team calendar](https://codexus-calendar.pages.dev) on Supabase that posts the day's visits to Viber.
+6. **Rent-a-Box:** [an offline ledger app](https://github.com/jiggy025/rent-a-box-sys) in Flutter and SQLite.
+
+**Personal projects**
+
+7. **Isla:** [a Dynamic Island for Windows](https://github.com/jiggy025/isla), open source, in C# and WPF.
+8. **Langga Loan Tracker:** a mobile loan ledger in React Native and Expo.
+9. **Tally:** a small native checklist for Windows, in Rust.
+
+### Add a project
+
+In `index.html`, copy a card (`<article class="work-item work-item--card">`) inside a `work-pair` and change its words, picture and `data-keywords` (the filter reads those). Two cards share a row. Films go in `assets/videos`, their still pictures in `assets/images/films`.
 
 ## Production Foundation
 
-- **Software Developer at Viajero Motorcycles Inc. (Feb 2026 - Present, 9 Months)**
+- **Software Developer at Viajero Motorcycles Inc. (Feb 2026 - Present)**
   - JRF System: Built Job Request Form workflow in Spring Boot (Java 17) bridging legacy Java 7/8 ERP data.
   - Enterprise ERP Maintenance: Polished Java Swing ERP modules, adhering to AutoCloseable session patterns and tuning MySQL performance.
 
