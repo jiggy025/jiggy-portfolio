@@ -6,8 +6,8 @@ A portfolio that shows each system as it really runs: real screenshots and films
 
 **Software for real businesses**
 
-1. **JRF System & Story Film:** the company's IT request system, in Spring Boot (Java 17), with a 72-second film.
-2. **KenUrban.PH pre-orders:** [fiesta shirt pre-orders](https://kenurban-fiesta-preorder.vercel.app) for a printing shop, in Next.js and Supabase, plus a [point of sale demo](https://kenurban-pos-demo.vercel.app).
+1. **JRF System:** the company's IT request system, in Spring Boot (Java 17), with a 72-second film.
+2. **KenUrban.PH pre-orders:** [fiesta shirt pre-orders](https://kenurban-fiesta-preorder.vercel.app) for a printing shop, in Next.js and Supabase.
 3. **Tether:** billing, collections and receipts for a neighborhood internet provider, in Next.js and Supabase.
 4. **Race Clock:** [a multi-category race timer](https://race-clock-ten.vercel.app/) that keeps an operator screen and a stage LED wall in step.
 5. **MIS Calendar & Viber Alerts:** [a team calendar](https://codexus-calendar.pages.dev) on Supabase that posts the day's visits to Viber.
