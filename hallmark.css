@@ -180,7 +180,7 @@
   .work-filter input { border-radius: var(--cut) 3px var(--cut) 3px; corner-shape: bevel round bevel round; }
 }
 
-/* ---------- Work: five systems, five compositions ---------- */
+/* ---------- Work: leads at full width, everything else in pairs ---------- */
 .section-work { padding-bottom: var(--section-gap); }
 .work-head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-xl); flex-wrap: wrap; margin-bottom: var(--space-3xl); }
 .work-filter { display: grid; gap: var(--space-2xs); width: min(100%, 22rem); }
@@ -191,6 +191,10 @@
 .work-empty { color: var(--color-muted); }
 
 .work-stack { display: grid; gap: var(--space-4xl); }
+/* Pairs: two projects a row, so the list grows by half a row for each new one */
+.work-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3xl) var(--gap-columns); align-items: start; }
+.work-pair:not(:has(.work-item:not(.is-filtered-out))) { display: none; }
+.work-head--own { display: grid; justify-content: start; gap: var(--space-md); margin-top: var(--section-gap); }
 .work-item { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: center; }
 .work-item.is-filtered-out { display: none; }
 .work-item__text { display: grid; gap: var(--space-md); justify-items: start; align-content: center; min-width: 0; }
@@ -199,13 +203,12 @@
 .media { min-width: 0; }
 .media > img, .video-stage { border-radius: var(--radius-media); overflow: hidden; background: var(--color-screen); }
 .media > img { width: 100%; }
-.video-stage { aspect-ratio: 16 / 9; }
+.video-stage { position: relative; aspect-ratio: 16 / 9; }
 .video-stage video { width: 100%; height: 100%; object-fit: cover; }
 
 /* JRF: the film runs the full width, the words sit above it on one line */
 .work-item--film .work-item__text { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: end; gap: var(--space-md) var(--gap-columns); }
 .work-item--film .media { grid-column: 1 / -1; }
-/* Race Clock: the real operator screen as a band, the live sync demo under it */
 /* Race Clock: the photo of it on a real LED wall leads, the words and the live sync demo beside it */
 .work-item--clock { align-items: start; }
 .work-item--clock .media--photo { grid-column: 1 / span 8; grid-row: 1 / span 2; display: grid; gap: var(--space-sm); }
@@ -215,12 +218,19 @@
 /* Langga: reel left, words right */
 .work-item--reel .media { grid-column: 1 / span 7; }
 .work-item--reel .work-item__text { grid-column: 9 / -1; }
+/* A card: the film or picture first, the words under it */
+.work-item--card { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
+.work-item--card .media, .work-item--card .work-item__text, .work-item--card .phones, .work-item--card .mosaic { grid-column: 1 / -1; }
+.work-item--card :is(.phones, .mosaic) { order: -1; }
+.work-item__links { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.film-start { position: absolute; left: var(--space-md); bottom: var(--space-md); }
+.screenshot-thumb.screenshot-thumb--window { display: grid; place-items: center; aspect-ratio: 16 / 9; padding-block: var(--space-lg); background: var(--color-paper-3); }
+.screenshot-thumb.screenshot-thumb--window img { width: auto; height: 100%; min-height: 0; object-fit: contain; border-radius: var(--radius-control); }
 /* Rent-a-Box: words left, two phone screens right */
-.work-item--phones .work-item__text { grid-column: 1 / span 4; }
-.work-item--phones .phones { grid-column: 6 / -1; }
-/* MIS Calendar: words above, a mosaic of four screens */
-.work-item--mosaic .work-item__text { grid-column: 1 / span 6; }
-.work-item--mosaic .mosaic { grid-column: 1 / -1; }
+.work-item--card .phones .screenshot-thumb { aspect-ratio: 9 / 16.4; }
+/* MIS Calendar: one large screen, three small ones under it */
+.work-item--card .mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; gap: var(--space-sm); }
+.work-item--card .mosaic__main { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 9 !important; height: auto; }
 
 .scrubber-bar { display: flex; align-items: center; gap: var(--space-sm); padding-top: var(--space-sm); }
 .scrubber-bar .chip-tab { min-height: 44px; padding: 0 var(--space-sm); }
@@ -323,6 +333,7 @@
   .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
   .timeline::before, .timeline::after, .timeline__item::before { display: none; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-pair { grid-template-columns: minmax(0, 1fr); }
   .work-item > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
   .work-item--film .work-item__text { grid-template-columns: minmax(0, 1fr); }
   .work-item--reel .work-item__text, .work-item--clock .work-item__text { order: -1; }

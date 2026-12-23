@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="hallmark.css?v=20261114c">
+  <link rel="stylesheet" href="hallmark.css?v=20261223a">
 
   <!-- Motion: GSAP ScrollTrigger drives the scroll-linked moments in js/motion.js; js/field.js draws the hero field. Deferred, so both run after the page and its inline script. -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -71,7 +71,7 @@
       <canvas class="hero-field" data-field aria-hidden="true"></canvas>
       <div class="container hero__inner">
         <h1 class="hero__head" data-hero-copy>I build JRF and maintain <span class="hero__org">Viajero ERP</span>.</h1>
-        <p class="lead" data-hero-copy>Also offline Flutter apps and LED race clocks, from General Santos City.</p>
+        <p class="lead" data-hero-copy>Also software for a print shop, a neighborhood ISP and a live race, from General Santos City.</p>
         <div class="hero-actions" data-hero-copy>
           <a href="#contact" class="btn btn--primary">Contact me</a>
           <a href="#work" class="btn btn--quiet">See the work</a>
@@ -155,7 +155,7 @@
     <section id="experience" class="section-case">
       <div class="container">
         <div class="case-head">
-          <h2>Nine months maintaining the ERP and engineering JRF.</h2>
+          <h2>Maintaining the ERP and engineering JRF since February.</h2>
           <p class="lead">Polishing established Java 7/8 Swing modules and building Java 17 Spring Boot services.</p>
         </div>
 
@@ -205,15 +205,16 @@
     <section id="work" class="section-work">
       <div class="container">
         <div class="work-head">
-          <h2>Five systems, shipped and in use.</h2>
+          <h2>Software for real businesses.</h2>
           <div class="work-filter" role="search">
             <label for="cmdSearch">Filter by stack</label>
             <input id="cmdSearch" name="q" type="search" placeholder="Spring Boot, Flutter, SQLite" autocomplete="off">
           </div>
         </div>
 
+        <!-- To add a project: copy a card (an <article class="work-item work-item--card">) into a pair and change its words, picture and data-keywords.
+             Two cards share a row; a third starts the next one. The filter above reads data-keywords. -->
         <div class="work-stack" id="workStack">
-
           <article class="work-item work-item--film" data-keywords="jrf job request form pitch story film spring boot java 17 remotion react claude cinetic motion video logistics">
             <div class="work-item__text">
               <h3>JRF System &amp; Story Film</h3>
@@ -243,7 +244,70 @@
               </div>
             </figure>
           </article>
-
+          <div class="work-pair">
+            <article class="work-item work-item--card" data-keywords="kenurban.ph fiesta pre-order shirt printing shop point of sale next.js typescript supabase vercel remotion motion film client web">
+              <figure class="media video-card-wrapper" data-reveal>
+                <div class="video-stage">
+                  <video id="videoKenurban" data-ask loop playsinline preload="none" poster="assets/images/films/kenurban-fiesta.jpg">
+                    <source src="assets/videos/kenurban-fiesta.mp4" type="video/mp4">
+                  </video>
+                  <button type="button" class="btn btn--primary film-start">Play film</button>
+                </div>
+                <div class="scrubber-bar">
+                  <button type="button" class="chip-tab video-play-btn" aria-label="Play or pause KenUrban film">
+                    <span class="play-icon">Play</span>
+                    <span class="pause-icon" hidden>Pause</span>
+                  </button>
+                  <div class="scrubber-track" role="progressbar" aria-label="KenUrban film progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="scrubber-fill"></div>
+                  </div>
+                  <span class="timecode js-timecode">00:00.00</span>
+                  <button type="button" class="chip-tab video-mute-btn" aria-label="Mute or unmute KenUrban film">
+                    <span class="mute-icon" hidden>Unmute</span>
+                    <span class="unmute-icon">Mute</span>
+                  </button>
+                  <button type="button" class="chip-tab video-fullscreen-btn" aria-label="Fullscreen KenUrban film">Fullscreen</button>
+                </div>
+              </figure>
+              <div class="work-item__text">
+                <h3>KenUrban.PH pre-orders</h3>
+                <p>Fiesta shirt pre-orders for a printing shop. An order counts once half is paid, so the shop only prints what was paid for.</p>
+                <div class="work-item__links">
+                  <a href="https://kenurban-fiesta-preorder.vercel.app" target="_blank" rel="noopener" class="btn btn--quiet">Pre-order site</a>
+                  <a href="https://kenurban-pos-demo.vercel.app" target="_blank" rel="noopener" class="btn btn--quiet">Point of sale demo</a>
+                </div>
+              </div>
+            </article>
+            <article class="work-item work-item--card" data-keywords="tether neighborhood internet provider isp billing collections receipts next.js react typescript supabase postgresql cloudflare remotion motion film web">
+              <figure class="media video-card-wrapper" data-reveal>
+                <div class="video-stage">
+                  <video id="videoTether" data-ask loop playsinline preload="none" poster="assets/images/films/tether.jpg">
+                    <source src="assets/videos/tether-the-line.mp4" type="video/mp4">
+                  </video>
+                  <button type="button" class="btn btn--primary film-start">Play film</button>
+                </div>
+                <div class="scrubber-bar">
+                  <button type="button" class="chip-tab video-play-btn" aria-label="Play or pause Tether film">
+                    <span class="play-icon">Play</span>
+                    <span class="pause-icon" hidden>Pause</span>
+                  </button>
+                  <div class="scrubber-track" role="progressbar" aria-label="Tether film progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="scrubber-fill"></div>
+                  </div>
+                  <span class="timecode js-timecode">00:00.00</span>
+                  <button type="button" class="chip-tab video-mute-btn" aria-label="Mute or unmute Tether film">
+                    <span class="mute-icon" hidden>Unmute</span>
+                    <span class="unmute-icon">Mute</span>
+                  </button>
+                  <button type="button" class="chip-tab video-fullscreen-btn" aria-label="Fullscreen Tether film">Fullscreen</button>
+                </div>
+              </figure>
+              <div class="work-item__text">
+                <h3>Tether</h3>
+                <p>Billing for a neighborhood internet provider: who has paid, who is due next, and a numbered receipt for every payment. Shown with sample data.</p>
+              </div>
+            </article>
+          </div>
           <article class="work-item work-item--clock" data-keywords="race clock led wall pwa typescript vite wakelock offline">
             <figure class="media media--photo" data-reveal>
               <img src="assets/images/race-clock-led-wall.jpg" width="1800" height="1200" alt="The Race Clock on a stage LED wall at night, under a truss of floodlights, showing the 5 km, 10 km and 21 km heats at 00:09:48, 00:09:50 and 00:59:08" loading="lazy">
@@ -274,77 +338,125 @@
               <button type="button" class="btn btn--primary sync-sim__btn" id="triggerLapBtn">Record split</button>
             </div>
           </article>
-
-          <article class="work-item work-item--reel" data-keywords="langga loan tracker react native expo reanimated mobile motion">
+          <div class="work-pair">
+            <article class="work-item work-item--card work-item--mosaic" data-keywords="mis calendar viber alerts supabase postgresql edge functions webhooks">
+              <div class="work-item__text">
+                <h3>MIS Calendar &amp; Viber Alerts</h3>
+                <p>Supabase PostgreSQL scheduler dispatching automated Viber bot alerts.</p>
+                <a href="https://codexus-calendar.pages.dev" target="_blank" rel="noopener" class="btn btn--quiet">Live calendar</a>
+              </div>
+              <div class="mosaic" data-reveal>
+                <button type="button" class="screenshot-thumb mosaic__main" data-img="assets/images/mis-calendar/calendar-overview.png" data-caption="MIS Calendar: monthly operations overview">
+                  <img src="assets/images/mis-calendar/calendar-overview.png" width="1920" height="1080" alt="MIS Calendar monthly schedule overview" loading="lazy">
+                </button>
+                <button type="button" class="screenshot-thumb" data-img="assets/images/mis-calendar/viber-dispatch.png" data-caption="MIS Calendar: automated Viber bot dispatch">
+                  <img src="assets/images/mis-calendar/viber-dispatch.png" width="1087" height="812" alt="MIS Calendar Viber bot notification dispatch" loading="lazy">
+                </button>
+                <button type="button" class="screenshot-thumb" data-img="assets/images/mis-calendar/calendar-details.png" data-caption="MIS Calendar: field visitation drawer">
+                  <img src="assets/images/mis-calendar/calendar-details.png" width="1920" height="1080" alt="MIS Calendar field visitation drawer" loading="lazy">
+                </button>
+                <button type="button" class="screenshot-thumb" data-img="assets/images/mis-calendar/login-screen.png" data-caption="MIS Calendar: role-guarded sign-in">
+                  <img src="assets/images/mis-calendar/login-screen.png" width="764" height="485" alt="MIS Calendar company sign-in portal" loading="lazy">
+                </button>
+              </div>
+            </article>
+            <article class="work-item work-item--card work-item--phones" data-keywords="rent-a-box flutter dart sqlite local-first mobile apk ledger espasyo">
+              <div class="work-item__text">
+                <h3>Rent-a-Box SQLite Ledger</h3>
+                <p>Offline Flutter APK for vacancy checks, box assignment, and payouts.</p>
+                <a href="https://github.com/jiggy025/rent-a-box-sys" target="_blank" rel="noopener" class="btn btn--quiet">Repository</a>
+              </div>
+              <div class="phones" data-reveal>
+                <button type="button" class="screenshot-thumb" data-img="assets/images/rent-a-box/dashboard.png" data-caption="Rent-a-Box: counter dashboard with real-time box status and sales summary">
+                  <img src="assets/images/rent-a-box/dashboard.png" width="1080" height="2400" alt="Rent-a-Box counter dashboard showing occupied and vacant boxes with sales figures" loading="lazy">
+                </button>
+                <button type="button" class="screenshot-thumb" data-img="assets/images/rent-a-box/seller-detail.png" data-caption="Rent-a-Box: seller ledger, available balance and cash-out records">
+                  <img src="assets/images/rent-a-box/seller-detail.png" width="1080" height="2400" alt="Rent-a-Box seller screen with available balance, lifetime sales and cash-out actions" loading="lazy">
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="work-head work-head--own" id="ownWork">
+          <h2>Personal projects.</h2>
+          <p class="lead">Tools I build in my own time.</p>
+        </div>
+        <div class="work-stack">
+          <article class="work-item work-item--reel" data-keywords="isla dynamic island windows desktop c# .net 10 wpf open source remotion motion film">
             <figure class="media video-card-wrapper" data-reveal>
               <div class="video-stage">
-                <video id="videoLangga" muted loop playsinline preload="metadata" poster="assets/images/langga-poster.png">
-                  <source src="assets/videos/langga-reel.mp4" type="video/mp4">
+                <video id="videoIsla" data-ask loop playsinline preload="none" poster="assets/images/films/isla.jpg">
+                  <source src="assets/videos/isla-launch.mp4" type="video/mp4">
                 </video>
+                <button type="button" class="btn btn--primary film-start">Play film</button>
               </div>
               <div class="scrubber-bar">
-                <button type="button" class="chip-tab video-play-btn" aria-label="Play or pause Langga film">
+                <button type="button" class="chip-tab video-play-btn" aria-label="Play or pause Isla film">
                   <span class="play-icon">Play</span>
                   <span class="pause-icon" hidden>Pause</span>
                 </button>
-                <div class="scrubber-track" role="progressbar" aria-label="Langga film progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="scrubber-track" role="progressbar" aria-label="Isla film progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                   <div class="scrubber-fill"></div>
                 </div>
                 <span class="timecode js-timecode">00:00.00</span>
-                <button type="button" class="chip-tab video-mute-btn" aria-label="Mute or unmute Langga film">
-                  <span class="mute-icon">Unmute</span>
-                  <span class="unmute-icon" hidden>Mute</span>
+                <button type="button" class="chip-tab video-mute-btn" aria-label="Mute or unmute Isla film">
+                  <span class="mute-icon" hidden>Unmute</span>
+                  <span class="unmute-icon">Mute</span>
                 </button>
-                <button type="button" class="chip-tab video-fullscreen-btn" aria-label="Fullscreen Langga film">Fullscreen</button>
+                <button type="button" class="chip-tab video-fullscreen-btn" aria-label="Fullscreen Isla film">Fullscreen</button>
               </div>
             </figure>
             <div class="work-item__text">
-              <h3>Langga Loan Tracker</h3>
-              <p>Mobile loan ledger with 60 fps Reanimated physics and Remotion reel.</p>
-              <button type="button" class="btn btn--quiet js-reel-restart" data-target="videoLangga">Replay</button>
+              <h3>Isla</h3>
+              <p>A Dynamic Island for Windows: music, timers, files and Claude approvals at the top of the screen. Open source, in C# and WPF.</p>
+              <a href="https://github.com/jiggy025/isla" target="_blank" rel="noopener" class="btn btn--quiet">Source and download</a>
             </div>
           </article>
-
-          <article class="work-item work-item--phones" data-keywords="rent-a-box flutter dart sqlite local-first mobile apk ledger espasyo">
-            <div class="work-item__text">
-              <h3>Rent-a-Box SQLite Ledger</h3>
-              <p>Offline Flutter APK for vacancy checks, box assignment, and payouts.</p>
-              <a href="https://github.com/jiggy025/rent-a-box-sys" target="_blank" rel="noopener" class="btn btn--quiet">Repository</a>
-            </div>
-            <div class="phones" data-reveal>
-              <button type="button" class="screenshot-thumb" data-img="assets/images/rent-a-box/dashboard.png" data-caption="Rent-a-Box: counter dashboard with real-time box status and sales summary">
-                <img src="assets/images/rent-a-box/dashboard.png" width="1080" height="2400" alt="Rent-a-Box counter dashboard showing occupied and vacant boxes with sales figures" loading="lazy">
-              </button>
-              <button type="button" class="screenshot-thumb" data-img="assets/images/rent-a-box/seller-detail.png" data-caption="Rent-a-Box: seller ledger, available balance and cash-out records">
-                <img src="assets/images/rent-a-box/seller-detail.png" width="1080" height="2400" alt="Rent-a-Box seller screen with available balance, lifetime sales and cash-out actions" loading="lazy">
-              </button>
-            </div>
-          </article>
-
-          <article class="work-item work-item--mosaic" data-keywords="mis calendar viber alerts supabase postgresql edge functions webhooks">
-            <div class="work-item__text">
-              <h3>MIS Calendar &amp; Viber Alerts</h3>
-              <p>Supabase PostgreSQL scheduler dispatching automated Viber bot alerts.</p>
-              <a href="https://codexus-calendar.netlify.app" target="_blank" rel="noopener" class="btn btn--quiet">Live calendar</a>
-            </div>
-            <div class="mosaic" data-reveal>
-              <button type="button" class="screenshot-thumb mosaic__main" data-img="assets/images/mis-calendar/calendar-overview.png" data-caption="MIS Calendar: monthly operations overview">
-                <img src="assets/images/mis-calendar/calendar-overview.png" width="1920" height="1080" alt="MIS Calendar monthly schedule overview" loading="lazy">
-              </button>
-              <button type="button" class="screenshot-thumb" data-img="assets/images/mis-calendar/viber-dispatch.png" data-caption="MIS Calendar: automated Viber bot dispatch">
-                <img src="assets/images/mis-calendar/viber-dispatch.png" width="1087" height="812" alt="MIS Calendar Viber bot notification dispatch" loading="lazy">
-              </button>
-              <button type="button" class="screenshot-thumb" data-img="assets/images/mis-calendar/calendar-details.png" data-caption="MIS Calendar: field visitation drawer">
-                <img src="assets/images/mis-calendar/calendar-details.png" width="1920" height="1080" alt="MIS Calendar field visitation drawer" loading="lazy">
-              </button>
-              <button type="button" class="screenshot-thumb" data-img="assets/images/mis-calendar/login-screen.png" data-caption="MIS Calendar: role-guarded sign-in">
-                <img src="assets/images/mis-calendar/login-screen.png" width="764" height="485" alt="MIS Calendar company sign-in portal" loading="lazy">
-              </button>
-            </div>
-          </article>
-
+          <div class="work-pair">
+            <article class="work-item work-item--card" data-keywords="langga loan tracker react native expo reanimated mobile motion">
+              <figure class="media video-card-wrapper" data-reveal>
+                <div class="video-stage">
+                  <video id="videoLangga" data-ask loop playsinline preload="none" poster="assets/images/films/langga.jpg">
+                    <source src="assets/videos/langga-reel.mp4" type="video/mp4">
+                  </video>
+                  <button type="button" class="btn btn--primary film-start">Play film</button>
+                </div>
+                <div class="scrubber-bar">
+                  <button type="button" class="chip-tab video-play-btn" aria-label="Play or pause Langga film">
+                    <span class="play-icon">Play</span>
+                    <span class="pause-icon" hidden>Pause</span>
+                  </button>
+                  <div class="scrubber-track" role="progressbar" aria-label="Langga film progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="scrubber-fill"></div>
+                  </div>
+                  <span class="timecode js-timecode">00:00.00</span>
+                  <button type="button" class="chip-tab video-mute-btn" aria-label="Mute or unmute Langga film">
+                    <span class="mute-icon" hidden>Unmute</span>
+                    <span class="unmute-icon">Mute</span>
+                  </button>
+                  <button type="button" class="chip-tab video-fullscreen-btn" aria-label="Fullscreen Langga film">Fullscreen</button>
+                </div>
+              </figure>
+              <div class="work-item__text">
+                <h3>Langga Loan Tracker</h3>
+                <p>Mobile loan ledger with 60 fps Reanimated physics and Remotion reel.</p>
+                <button type="button" class="btn btn--quiet js-reel-restart" data-target="videoLangga">Replay</button>
+              </div>
+            </article>
+            <article class="work-item work-item--card" data-keywords="tally checklist tasks windows desktop rust win32 direct2d markdown native">
+              <div class="media" data-reveal>
+                <button type="button" class="screenshot-thumb screenshot-thumb--window" data-img="assets/images/tally.png" data-caption="Tally: a checklist with sample tasks">
+                  <img src="assets/images/tally.png" width="424" height="440" alt="Tally’s window with a Portfolio list of four open tasks and a folded Done section" loading="lazy">
+                </button>
+              </div>
+              <div class="work-item__text">
+                <h3>Tally</h3>
+                <p>A small native checklist for Windows. It keeps every list in one plain Markdown file. Written in Rust.</p>
+              </div>
+            </article>
+          </div>
         </div>
-        <p class="work-empty" id="workEmpty" hidden>No system matches that filter.</p>
+        <p class="work-empty" id="workEmpty" hidden>No project matches that filter.</p>
       </div>
     </section>
 
@@ -365,23 +477,23 @@
             <p class="stack-cell__figure">ACID</p>
             <dl>
               <div><dt>Stack</dt><dd>MySQL, SQLite 3, Supabase</dd></div>
-              <div><dt>Runs in</dt><dd>Viajero ERP, Rent-a-Box, MIS-Calendar</dd></div>
+              <div><dt>Runs in</dt><dd>Viajero ERP, Rent-a-Box, MIS-Calendar, KenUrban.PH, Tether</dd></div>
             </dl>
           </div>
           <div class="stack-cell">
-            <h3>Mobile</h3>
+            <h3>Mobile &amp; Desktop</h3>
             <p class="stack-cell__figure">Offline</p>
             <dl>
-              <div><dt>Stack</dt><dd>Flutter (BLoC), Dart, React Native, Expo</dd></div>
-              <div><dt>Runs in</dt><dd>Rent-a-Box, Loan-Tracker</dd></div>
+              <div><dt>Stack</dt><dd>Flutter (BLoC), Dart, React Native, Expo, C# WPF, Rust</dd></div>
+              <div><dt>Runs in</dt><dd>Rent-a-Box, Loan-Tracker, Isla, Tally</dd></div>
             </dl>
           </div>
           <div class="stack-cell">
             <h3>Web &amp; Motion</h3>
             <p class="stack-cell__figure">60 fps</p>
             <dl>
-              <div><dt>Stack</dt><dd>TypeScript, Vite, Remotion, Reanimated</dd></div>
-              <div><dt>Runs in</dt><dd>Race Clock, MIS-Calendar, Loan-Tracker</dd></div>
+              <div><dt>Stack</dt><dd>TypeScript, Next.js, Vite, Remotion, Reanimated</dd></div>
+              <div><dt>Runs in</dt><dd>Race Clock, KenUrban.PH, Tether, MIS-Calendar</dd></div>
             </dl>
           </div>
         </div>
@@ -419,7 +531,7 @@
         <li><a href="resume.pdf" download="Jiggy-Palconit-Resume.pdf" class="nav-link">Resume (.pdf)</a></li>
         <li><a href="https://github.com/jiggy025" target="_blank" rel="noopener" class="nav-link">GitHub</a></li>
         <li><a href="https://race-clock-ten.vercel.app/" target="_blank" rel="noopener" class="nav-link">Race Clock</a></li>
-        <li><a href="https://codexus-calendar.netlify.app" target="_blank" rel="noopener" class="nav-link">MIS Calendar</a></li>
+        <li><a href="https://codexus-calendar.pages.dev" target="_blank" rel="noopener" class="nav-link">MIS Calendar</a></li>
       </ul>
     </div>
   </footer>
@@ -886,6 +998,12 @@
           }
         };
 
+        const start = wrap.querySelector('.film-start');
+        start?.addEventListener('click', () => { video.play().catch(() => {}); });
+        video.addEventListener('play', () => {
+          if (start) start.hidden = true;
+          document.querySelectorAll('.video-stage video').forEach((other) => { if (other !== video && !video.muted) other.pause(); });
+        });
         video.addEventListener('play', syncPlayIcons);
         video.addEventListener('pause', syncPlayIcons);
         video.addEventListener('volumechange', syncMuteIcons);
@@ -920,7 +1038,10 @@
           video.currentTime = pct * video.duration;
         });
 
-        if (!reducedMotion && 'IntersectionObserver' in window) {
+        if ('ask' in video.dataset) {
+          // This film waits for a click, and stops when it leaves the screen
+          new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) video.pause(); }).observe(wrap);
+        } else if (!reducedMotion && 'IntersectionObserver' in window) {
           new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting && !video.dataset.userPaused) {
               video.play().catch(() => {});
@@ -961,6 +1082,8 @@
             item.classList.toggle('is-filtered-out', out);
             if (!out) shown += 1;
           });
+          const own = document.getElementById('ownWork');
+          if (own) own.hidden = ![...own.nextElementSibling.querySelectorAll('.work-item')].some((item) => !item.classList.contains('is-filtered-out'));
           const empty = document.getElementById('workEmpty');
           if (empty) empty.hidden = shown > 0;
         });
