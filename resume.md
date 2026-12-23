@@ -1,7 +1,7 @@
 # Jiggy B. Palconit
 **Software Developer**  
 General Santos City, PH | +63 992 913 1887 | jigspals025@gmail.com  
-[GitHub: github.com/jiggy025](https://github.com/jiggy025) | [Portfolio: jiggy025.github.io](https://jiggy025.github.io)
+[GitHub: github.com/jiggy025](https://github.com/jiggy025) | [Portfolio: jiggy-portfolio.vercel.app](https://jiggy-portfolio.vercel.app)
 
 ---
 
@@ -40,7 +40,7 @@ Software developer specializing in modern Java (Spring Boot) and enterprise lega
   Offline-first Flutter retail management APK with 53 passing automated tests; features real-time vacancy audits and automated seller payout reconciliation.
 - **Race Clock LED Wall PWA** | *TypeScript, Vite, WakeLock API* | [Live PWA](https://race-clock-ten.vercel.app/)  
   Real-time dual-screen timing app syncing director controls to stage LED walls under **5ms latency** via `localStorage` bus; deployed to live sporting heats.
-- **MIS Operations Calendar** | *Supabase, PostgreSQL, Edge Functions* | [Live App](https://codexus-calendar.netlify.app)  
+- **MIS Operations Calendar** | *Supabase, PostgreSQL, Edge Functions* | [Live App](https://codexus-calendar.pages.dev)  
   Enterprise scheduling system with Supabase PostgreSQL and automated 07:30 daily cron dispatches (`pg_cron`) pushed directly to company Viber channels.
 - **Langga Loan Tracker** | *React Native, Expo, Reanimated*  
   Mobile debt ledger app featuring 60 FPS Reanimated spring physics, intuitive amortization schedules, and zero-latency local state persistence.
