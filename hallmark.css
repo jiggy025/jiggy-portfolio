@@ -190,12 +190,12 @@
 .work-filter input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-focus); }
 .work-empty { color: var(--color-muted); }
 
-.work-stack { display: grid; gap: var(--space-4xl); }
+.work-stack { display: grid; gap: var(--gap-columns); }
 /* Pairs: two projects a row, so the list grows by half a row for each new one */
-.work-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3xl) var(--gap-columns); align-items: start; }
+.work-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); align-items: stretch; }
 .work-pair:not(:has(.work-item:not(.is-filtered-out))) { display: none; }
 .work-head--own { display: grid; justify-content: start; gap: var(--space-md); margin-top: var(--section-gap); }
-.work-item { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: center; }
+.work-item { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: center; padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); border-radius: calc(var(--radius-media) + var(--space-xs)); }
 .work-item.is-filtered-out { display: none; }
 .work-item__text { display: grid; gap: var(--space-md); justify-items: start; align-content: center; min-width: 0; }
 .work-item__text p { color: var(--color-ink-2); max-width: 44ch; }
@@ -219,7 +219,7 @@
 .work-item--reel .media { grid-column: 1 / span 7; }
 .work-item--reel .work-item__text { grid-column: 9 / -1; }
 /* A card: the film or picture first, the words under it */
-.work-item--card { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
+.work-item--card { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-items: start; align-content: start; }
 .work-item--card .media, .work-item--card .work-item__text, .work-item--card .phones, .work-item--card .mosaic { grid-column: 1 / -1; }
 .work-item--card :is(.phones, .mosaic) { order: -1; }
 .work-item__links { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
@@ -334,6 +334,7 @@
   .timeline::before, .timeline::after, .timeline__item::before { display: none; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-pair { grid-template-columns: minmax(0, 1fr); }
+  .work-item { padding: var(--space-md); }
   .work-item > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
   .work-item--film .work-item__text { grid-template-columns: minmax(0, 1fr); }
   .work-item--reel .work-item__text, .work-item--clock .work-item__text { order: -1; }
